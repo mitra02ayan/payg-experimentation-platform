@@ -16,3 +16,6 @@ ruff>=0.6
 # Transformations
 dbt-core==1.12.8
 dbt-duckdb==1.11.1
+
+# Dashboard
+streamlit>=1.50

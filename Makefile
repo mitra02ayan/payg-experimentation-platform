@@ -1,4 +1,4 @@
-.PHONY: install simulate seed dbt analyze grade trust readout pipeline lint test
+.PHONY: install simulate seed dbt analyze grade trust readout pipeline dashboard lint test
 
 DBT = dbt --no-use-colors
 DBT_ARGS = --project-dir dbt --profiles-dir dbt
@@ -28,6 +28,9 @@ readout:      ## Decision-ready readout per experiment (writes reports/readouts/
 	python experiments/readout.py
 
 pipeline: simulate dbt analyze grade trust readout   ## Everything, from raw data to ship/no-ship decisions
+
+dashboard:    ## Interactive dashboard at http://localhost:8501 (run `make pipeline` first)
+	streamlit run app/streamlit_app.py
 
 lint:         ## Static checks
 	ruff check .
