@@ -1,0 +1,56 @@
+# Experiment registry: the single source of truth for every experiment's design.
+# The simulator reads dates and populations from here; the analysis engine reads metrics and decision rules.
+
+simulation:
+  start_date: 2025-01-01
+  days: 180
+  existing_customers: 18000
+  new_signups: 12000
+  seed: 7
+
+experiments:
+  - id: EXP-01
+    name: Reminder timing
+    hypothesis: >
+      Sending the credit-expiry SMS one day earlier, plus an in-app push, gives customers time to
+      find money, so more of them top up before their light goes off.
+    change: "Expiry SMS moves from the expiry day to the day before; an in-app push is added."
+    start: 2025-03-03
+    end: 2025-03-30
+    population: Active customers opted in to SMS on the start date
+    split: {control: 0.5, treatment: 0.5}
+    primary: {metric: on_time_topup_rate, direction: increase, mde: 0.015}
+    secondary: [dark_days_per_user, topups_per_user]
+    guardrails:
+      - {metric: sms_opt_out_rate, max_increase: 0.002}
+    cuped_covariate: pre-period value of the same metric (28 days before start)
+
+  - id: EXP-02
+    name: Micro top-ups
+    hypothesis: >
+      Letting customers buy a single day of light (instead of a 3-day minimum) keeps cash-constrained
+      customers lit, reducing days dark.
+    change: "Minimum top-up drops from 3 days to 1 day."
+    start: 2025-04-07
+    end: 2025-05-04
+    population: All active customers on the start date
+    split: {control: 0.5, treatment: 0.5}
+    primary: {metric: dark_days_per_user, direction: decrease, mde: 0.2}
+    secondary: [revenue_per_user, topups_per_user]
+    guardrails:
+      - {metric: fees_per_revenue, max_increase: 0.003}
+    cuped_covariate: pre-period value of the same metric (28 days before start)
+
+  - id: EXP-03
+    name: Upgrade banner
+    hypothesis: >
+      Showing an upgrade offer in the app to customers in good standing increases upgrades to a
+      bigger solar kit.
+    change: "Upgrade banner on the app home screen for eligible customers."
+    start: 2025-05-12
+    end: 2025-06-08
+    population: Active customers with no dark days in the previous 28 days and an upgradeable product
+    split: {control: 0.5, treatment: 0.5}
+    primary: {metric: upgrade_rate, direction: increase, mde: 0.01}
+    secondary: [revenue_per_user]
+    guardrails: []

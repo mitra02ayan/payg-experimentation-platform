@@ -21,9 +21,9 @@ Companion project: [payg-risk-platform](https://github.com/mitra02ayan/payg-risk
 
 | Metric | Definition | Level |
 |---|---|---|
-| On-time top-up rate | Share of credit expiries where the customer topped up before going dark | account-cycle |
-| Days dark per account-month | Days the device was locked in a month | account-month |
-| Revenue per user | Top-up amount per assigned user over the experiment window | user |
+| On-time top-up rate | Share of top-ups made while the light was still on (a ratio metric) | top-up |
+| Days dark per user | Days the device was locked during the experiment window | user |
+| Revenue per user | Top-up revenue per assigned user over the experiment window | user |
 | Top-up conversion | Users who started a top-up in the app and completed payment | funnel |
 | D7 / D30 app retention | Share of a signup cohort still opening the app 7 / 30 days later | cohort |
 | SMS opt-out rate | Share of users who opt out of reminders (guardrail) | user |
@@ -37,12 +37,12 @@ Each experiment is designed to teach a different lesson.
 - **Change:** move the credit-expiry SMS from the day credit runs out to one day before, plus an in-app push.
 - **Primary metric:** on-time top-up rate. **Guardrail:** SMS opt-out rate.
 - **Built-in truth:** a modest positive lift; opt-outs unchanged.
-- **Lesson:** CUPED (using each user's pre-experiment on-time rate) shrinks confidence intervals, so the same test reaches a decision with fewer users.
+- **Lesson:** the metric is a ratio (on-time top-ups / top-ups), so it needs the delta method; CUPED on the linearised metric (using each user's pre-experiment behaviour) shrinks the confidence interval, so the same test reaches a decision with fewer users.
 
 ### EXP-02: Micro top-ups (a trade-off)
 - **Change:** allow 1-day top-ups instead of a 3-day minimum.
-- **Primary metric:** days dark per account-month. **Secondary:** revenue per user (a ratio metric, analysed with the delta method). **Guardrail:** payment fees per revenue.
-- **Built-in truth:** days dark fall, revenue is roughly flat, fees rise because there are more, smaller transactions.
+- **Primary metric:** days dark per user. **Secondary:** revenue per user, top-ups per user. **Guardrail:** payment fees per revenue (a ratio metric, analysed with the delta method), allowed to rise by at most 0.3 points.
+- **Built-in truth:** days dark fall, revenue is roughly flat, and fees rise because some customers switch to many small top-ups, each paying a fixed mobile-money fee.
 - **Lesson:** a "winning" primary metric isn't enough; the guardrail turns the decision into "iterate", for example by testing a 2-day minimum.
 
 ### EXP-03: Upgrade banner (an invalid test)
@@ -77,7 +77,16 @@ CI: GitHub Actions rebuilds everything and runs the tests on every push
 
 Tools: Python, DuckDB, dbt, SciPy/statsmodels, Streamlit, pytest, ruff, GitHub Actions.
 
-## 7. Build plan
+## 7. Simulated data
+
+`simulator/simulate.py` writes what a real company would log to `data/raw/` (users, app events, top-ups,
+notifications, SMS opt-outs, upgrades, experiment assignments, opening credit balances) and keeps the
+answers in `data/truth/` (customer risk profiles and true effects), which the analysis never reads.
+
+True effects come from replaying the same simulation with everyone in control and everyone in treatment,
+using the same random numbers, so the difference is exactly the effect of the change.
+
+## 8. Build plan
 
 1. Design doc and repo skeleton
 2. Event simulator with known effects and planted bugs
@@ -88,10 +97,10 @@ Tools: Python, DuckDB, dbt, SciPy/statsmodels, Streamlit, pytest, ruff, GitHub A
 7. Streamlit dashboard
 8. CI and README
 
-## 8. Success criteria
+## 9. Success criteria
 
-- Each experiment's estimated effect is within its 95% CI of the true effect (EXP-01, EXP-02).
+- EXP-01 and EXP-02: the 95% CI contains the true effect; across many re-randomisations, CIs cover the truth ~95% of the time.
 - SRM is detected for EXP-03.
 - 1,000 A/A tests produce a false-positive rate within 4–6%.
-- CUPED reduces EXP-01's CI width by at least 20%.
+- CUPED narrows EXP-01's CI by roughly 20%.
 - Peeking daily without correction shows an inflated false-positive rate; sequential testing brings it back to ~5%.
