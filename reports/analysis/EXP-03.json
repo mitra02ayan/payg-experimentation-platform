@@ -1,0 +1,114 @@
+{
+  "experiment_id": "EXP-03",
+  "name": "Upgrade banner",
+  "start": "2025-05-12",
+  "end": "2025-06-08",
+  "srm": {
+    "n_control": 7465,
+    "n_treatment": 6833,
+    "observed_treatment_share": 0.47789900685410547,
+    "expected_treatment_share": 0.5,
+    "chi2": 27.935655336410687,
+    "p_value": 1.254172723680879e-07,
+    "srm_detected": true
+  },
+  "srm_by_app_version": {
+    "v1": {
+      "n_control": 1865,
+      "n_treatment": 1192,
+      "observed_treatment_share": 0.38992476283938504,
+      "expected_treatment_share": 0.5,
+      "chi2": 148.16126921818775,
+      "p_value": 4.373997696610232e-34,
+      "srm_detected": true
+    },
+    "v2": {
+      "n_control": 5600,
+      "n_treatment": 5641,
+      "observed_treatment_share": 0.5018236811671559,
+      "expected_treatment_share": 0.5,
+      "chi2": 0.14954185570678766,
+      "p_value": 0.6989735623499538,
+      "srm_detected": false
+    }
+  },
+  "metrics": {
+    "upgrade_rate": {
+      "role": "primary",
+      "label": "Upgrade rate",
+      "raw": {
+        "metric": "upgrade_rate",
+        "kind": "mean",
+        "control": 0.002277294038847957,
+        "treatment": 0.015366603248938973,
+        "effect": 0.013089309210091016,
+        "se": 0.001587153505697388,
+        "ci_low": 0.009978545500987649,
+        "ci_high": 0.016200072919194383,
+        "p_value": 1.6237398632138196e-16,
+        "relative_effect": 5.747746661960555,
+        "n_control": 7465,
+        "n_treatment": 6833,
+        "cuped": false,
+        "variance_reduction": 0.0
+      },
+      "cuped": {
+        "metric": "upgrade_rate",
+        "kind": "mean",
+        "control": 0.002277294038847957,
+        "treatment": 0.015366603248938973,
+        "effect": 0.013122465749976584,
+        "se": 0.0015822581058504116,
+        "ci_low": 0.010021296848263212,
+        "ci_high": 0.016223634651689956,
+        "p_value": 1.0995917507257206e-16,
+        "relative_effect": 5.762306283739718,
+        "n_control": 7465,
+        "n_treatment": 6833,
+        "cuped": true,
+        "variance_reduction": 0.00615926584179638
+      }
+    },
+    "revenue_per_user": {
+      "role": "secondary",
+      "label": "Revenue per user",
+      "raw": {
+        "metric": "revenue_per_user",
+        "kind": "mean",
+        "control": 2413.651038178165,
+        "treatment": 2529.508268696034,
+        "effect": 115.85723051786908,
+        "se": 53.18420244938106,
+        "ci_low": 11.618109170595275,
+        "ci_high": 220.09635186514288,
+        "p_value": 0.0293752014999056,
+        "relative_effect": 0.04800082061792937,
+        "n_control": 7465,
+        "n_treatment": 6833,
+        "cuped": false,
+        "variance_reduction": 0.0
+      },
+      "cuped": {
+        "metric": "revenue_per_user",
+        "kind": "mean",
+        "control": 2413.651038178165,
+        "treatment": 2529.508268696034,
+        "effect": 92.14096907611065,
+        "se": 33.07391523144308,
+        "ci_low": 27.31728639475149,
+        "ci_high": 156.96465175746982,
+        "p_value": 0.005337760045037747,
+        "relative_effect": 0.03817493399777421,
+        "n_control": 7465,
+        "n_treatment": 6833,
+        "cuped": true,
+        "variance_reduction": 0.6132717338247835
+      },
+      "holm": {
+        "p_value": 0.005337760045037747,
+        "p_adjusted": 0.005337760045037747,
+        "significant": true
+      }
+    }
+  }
+}

@@ -1,0 +1,112 @@
+[
+  {
+    "experiment_id": "EXP-01",
+    "metric": "on_time_topup_rate",
+    "estimate": 0.030759203514032846,
+    "ci_low": 0.023320524349707897,
+    "ci_high": 0.038197882678357796,
+    "true_effect": 0.026944250849778695,
+    "covered": true,
+    "cuped_ci_narrower_by": 0.19541848951263785,
+    "srm": false
+  },
+  {
+    "experiment_id": "EXP-01",
+    "metric": "dark_days_per_user",
+    "estimate": -0.142712334412038,
+    "ci_low": -0.2638884279773357,
+    "ci_high": -0.021536240846740343,
+    "true_effect": -0.1506357670221492,
+    "covered": true,
+    "cuped_ci_narrower_by": 0.4439864504813219,
+    "srm": false
+  },
+  {
+    "experiment_id": "EXP-01",
+    "metric": "topups_per_user",
+    "estimate": 0.0840559291900731,
+    "ci_low": 0.03727621707996773,
+    "ci_high": 0.13083564130017847,
+    "true_effect": 0.05414273995077945,
+    "covered": true,
+    "cuped_ci_narrower_by": 0.1282149682912581,
+    "srm": false
+  },
+  {
+    "experiment_id": "EXP-01",
+    "metric": "sms_opt_out_rate",
+    "estimate": -0.0006026442720892203,
+    "ci_low": -0.001992979677821635,
+    "ci_high": 0.0007876911336431943,
+    "true_effect": 0.00020508613617719468,
+    "covered": true,
+    "cuped_ci_narrower_by": 0.0,
+    "srm": false
+  },
+  {
+    "experiment_id": "EXP-02",
+    "metric": "dark_days_per_user",
+    "estimate": -0.15892731532459337,
+    "ci_low": -0.2620298018153618,
+    "ci_high": -0.05582482883382496,
+    "true_effect": -0.20083016525719533,
+    "covered": true,
+    "cuped_ci_narrower_by": 0.4442904917248106,
+    "srm": false
+  },
+  {
+    "experiment_id": "EXP-02",
+    "metric": "revenue_per_user",
+    "estimate": -43.70993498121652,
+    "ci_low": -90.91165106164533,
+    "ci_high": 3.4917810992122966,
+    "true_effect": -42.39642330669585,
+    "covered": true,
+    "cuped_ci_narrower_by": 0.40100886158316074,
+    "srm": false
+  },
+  {
+    "experiment_id": "EXP-02",
+    "metric": "topups_per_user",
+    "estimate": 0.5004905170029388,
+    "ci_low": 0.45667699841044973,
+    "ci_high": 0.5443040355954278,
+    "true_effect": 0.5032585925983399,
+    "covered": true,
+    "cuped_ci_narrower_by": 0.11765457621990871,
+    "srm": false
+  },
+  {
+    "experiment_id": "EXP-02",
+    "metric": "fees_per_revenue",
+    "estimate": 0.0052198902889850855,
+    "ci_low": 0.004716099345486452,
+    "ci_high": 0.005723681232483719,
+    "true_effect": 0.005235714723340286,
+    "covered": true,
+    "cuped_ci_narrower_by": 0.4710667674894814,
+    "srm": false
+  },
+  {
+    "experiment_id": "EXP-03",
+    "metric": "upgrade_rate",
+    "estimate": 0.013122465749976584,
+    "ci_low": 0.010021296848263212,
+    "ci_high": 0.016223634651689956,
+    "true_effect": 0.015584415584415586,
+    "covered": true,
+    "cuped_ci_narrower_by": 0.0030843896506561608,
+    "srm": true
+  },
+  {
+    "experiment_id": "EXP-03",
+    "metric": "revenue_per_user",
+    "estimate": 92.14096907611065,
+    "ci_low": 27.31728639475149,
+    "ci_high": 156.96465175746982,
+    "true_effect": 25.190809190809432,
+    "covered": false,
+    "cuped_ci_narrower_by": 0.3781252005626722,
+    "srm": true
+  }
+]

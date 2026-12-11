@@ -1,4 +1,4 @@
-.PHONY: install simulate seed dbt pipeline lint test
+.PHONY: install simulate seed dbt analyze grade pipeline lint test
 
 DBT = dbt --no-use-colors
 DBT_ARGS = --project-dir dbt --profiles-dir dbt
@@ -15,7 +15,13 @@ seed:         ## Copy experiment dates from config/experiments.yml into the dbt 
 dbt: seed     ## Build and test all dbt models (staging -> intermediate -> product + experiment marts)
 	$(DBT) build $(DBT_ARGS)
 
-pipeline: simulate dbt   ## Everything, from raw data to marts
+analyze:      ## Estimate every experiment's effects (SRM, delta method, CUPED, Holm)
+	python experiments/analyze.py
+
+grade:        ## Compare the estimates with the simulator's true effects
+	python experiments/grade.py
+
+pipeline: simulate dbt analyze grade   ## Everything, from raw data to graded results
 
 lint:         ## Static checks
 	ruff check .

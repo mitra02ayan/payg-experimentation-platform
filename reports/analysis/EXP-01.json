@@ -1,0 +1,191 @@
+{
+  "experiment_id": "EXP-01",
+  "name": "Reminder timing",
+  "start": "2025-03-03",
+  "end": "2025-03-30",
+  "srm": {
+    "n_control": 9777,
+    "n_treatment": 9727,
+    "observed_treatment_share": 0.4987182116488925,
+    "expected_treatment_share": 0.5,
+    "chi2": 0.12817883511074651,
+    "p_value": 0.720327808497531,
+    "srm_detected": false
+  },
+  "srm_by_app_version": {
+    "v1": {
+      "n_control": 2480,
+      "n_treatment": 2455,
+      "observed_treatment_share": 0.49746707193515705,
+      "expected_treatment_share": 0.5,
+      "chi2": 0.12664640324214793,
+      "p_value": 0.7219348232405203,
+      "srm_detected": false
+    },
+    "v2": {
+      "n_control": 7297,
+      "n_treatment": 7272,
+      "observed_treatment_share": 0.49914201386505597,
+      "expected_treatment_share": 0.5,
+      "chi2": 0.042899306747202964,
+      "p_value": 0.8359149885776616,
+      "srm_detected": false
+    }
+  },
+  "metrics": {
+    "on_time_topup_rate": {
+      "role": "primary",
+      "label": "On-time top-up rate",
+      "raw": {
+        "metric": "on_time_topup_rate",
+        "kind": "ratio",
+        "control": 0.7563213099661329,
+        "treatment": 0.7889594686099378,
+        "effect": 0.032638158643804926,
+        "se": 0.004717128298268599,
+        "ci_low": 0.02339275706874376,
+        "ci_high": 0.04188356021886609,
+        "p_value": 4.546061238793333e-12,
+        "relative_effect": 0.04315382657308231,
+        "n_control": 9777,
+        "n_treatment": 9727,
+        "cuped": false,
+        "variance_reduction": 0.0
+      },
+      "cuped": {
+        "metric": "on_time_topup_rate",
+        "kind": "ratio",
+        "control": 0.7563213099661329,
+        "treatment": 0.7889594686099378,
+        "effect": 0.030759203514032846,
+        "se": 0.0037953142113836286,
+        "ci_low": 0.023320524349707897,
+        "ci_high": 0.038197882678357796,
+        "p_value": 5.295374806717493e-16,
+        "relative_effect": 0.040669492064702245,
+        "n_control": 9777,
+        "n_treatment": 9727,
+        "cuped": true,
+        "variance_reduction": 0.3526485929818751
+      }
+    },
+    "dark_days_per_user": {
+      "role": "secondary",
+      "label": "Dark days per user",
+      "raw": {
+        "metric": "dark_days_per_user",
+        "kind": "mean",
+        "control": 4.651529098905595,
+        "treatment": 4.274802097255063,
+        "effect": -0.37672700165053197,
+        "se": 0.1111945448957066,
+        "ci_low": -0.594664304923439,
+        "ci_high": -0.15878969837762494,
+        "p_value": 0.0007040453316125425,
+        "relative_effect": -0.0809899268907439,
+        "n_control": 9777,
+        "n_treatment": 9727,
+        "cuped": false,
+        "variance_reduction": 0.0
+      },
+      "cuped": {
+        "metric": "dark_days_per_user",
+        "kind": "mean",
+        "control": 4.651529098905595,
+        "treatment": 4.274802097255063,
+        "effect": -0.142712334412038,
+        "se": 0.06182567359457584,
+        "ci_low": -0.2638884279773357,
+        "ci_high": -0.021536240846740343,
+        "p_value": 0.02098233773311835,
+        "relative_effect": -0.0306807355984541,
+        "n_control": 9777,
+        "n_treatment": 9727,
+        "cuped": true,
+        "variance_reduction": 0.6908489327516405
+      },
+      "holm": {
+        "p_value": 0.02098233773311835,
+        "p_adjusted": 0.02098233773311835,
+        "significant": true
+      }
+    },
+    "topups_per_user": {
+      "role": "secondary",
+      "label": "Top-ups per user",
+      "raw": {
+        "metric": "topups_per_user",
+        "kind": "mean",
+        "control": 3.1106678940370256,
+        "treatment": 3.188341729207361,
+        "effect": 0.07767383517033544,
+        "se": 0.027377894505547094,
+        "ci_low": 0.0240141479669261,
+        "ci_high": 0.13133352237374477,
+        "p_value": 0.004552529530791391,
+        "relative_effect": 0.024970147189043158,
+        "n_control": 9777,
+        "n_treatment": 9727,
+        "cuped": false,
+        "variance_reduction": 0.0
+      },
+      "cuped": {
+        "metric": "topups_per_user",
+        "kind": "mean",
+        "control": 3.1106678940370256,
+        "treatment": 3.188341729207361,
+        "effect": 0.0840559291900731,
+        "se": 0.02386763862963696,
+        "ci_low": 0.03727621707996773,
+        "ci_high": 0.13083564130017847,
+        "p_value": 0.00042870329215862477,
+        "relative_effect": 0.02702182684021125,
+        "n_control": 9777,
+        "n_treatment": 9727,
+        "cuped": true,
+        "variance_reduction": 0.23999085848858814
+      },
+      "holm": {
+        "p_value": 0.00042870329215862477,
+        "p_adjusted": 0.0008574065843172495,
+        "significant": true
+      }
+    },
+    "sms_opt_out_rate": {
+      "role": "guardrail",
+      "label": "SMS opt-out rate",
+      "raw": {
+        "metric": "sms_opt_out_rate",
+        "kind": "mean",
+        "control": 0.0027615833077631177,
+        "treatment": 0.0021589390356738973,
+        "effect": -0.0006026442720892203,
+        "se": 0.0007093678336434767,
+        "ci_low": -0.001992979677821635,
+        "ci_high": 0.0007876911336431943,
+        "p_value": 0.3955746704949349,
+        "relative_effect": -0.21822418697097434,
+        "n_control": 9777,
+        "n_treatment": 9727,
+        "cuped": false,
+        "variance_reduction": 0.0
+      },
+      "cuped": {
+        "metric": "sms_opt_out_rate",
+        "kind": "mean",
+        "control": 0.0027615833077631177,
+        "treatment": 0.0021589390356738973,
+        "effect": -0.0006026442720892203,
+        "se": 0.0007093678336434767,
+        "ci_low": -0.001992979677821635,
+        "ci_high": 0.0007876911336431943,
+        "p_value": 0.3955746704949349,
+        "relative_effect": -0.21822418697097434,
+        "n_control": 9777,
+        "n_treatment": 9727,
+        "cuped": false,
+        "variance_reduction": 0.0
+      }
+    }
+  }
+}

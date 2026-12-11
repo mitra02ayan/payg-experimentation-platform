@@ -1,0 +1,191 @@
+{
+  "experiment_id": "EXP-02",
+  "name": "Micro top-ups",
+  "start": "2025-04-07",
+  "end": "2025-05-04",
+  "srm": {
+    "n_control": 12933,
+    "n_treatment": 12845,
+    "observed_treatment_share": 0.49829311816277444,
+    "expected_treatment_share": 0.5,
+    "chi2": 0.30041120335169524,
+    "p_value": 0.5836247479986386,
+    "srm_detected": false
+  },
+  "srm_by_app_version": {
+    "v1": {
+      "n_control": 3244,
+      "n_treatment": 3217,
+      "observed_treatment_share": 0.4979105401640613,
+      "expected_treatment_share": 0.5,
+      "chi2": 0.1128308311406903,
+      "p_value": 0.7369440082680208,
+      "srm_detected": false
+    },
+    "v2": {
+      "n_control": 9689,
+      "n_treatment": 9628,
+      "observed_treatment_share": 0.4984210798778278,
+      "expected_treatment_share": 0.5,
+      "chi2": 0.19262825490500596,
+      "p_value": 0.6607380871735273,
+      "srm_detected": false
+    }
+  },
+  "metrics": {
+    "dark_days_per_user": {
+      "role": "primary",
+      "label": "Dark days per user",
+      "raw": {
+        "metric": "dark_days_per_user",
+        "kind": "mean",
+        "control": 4.541560349493544,
+        "treatment": 4.443518878941222,
+        "effect": -0.09804147055232182,
+        "se": 0.09466146478806074,
+        "ci_low": -0.2835745322607274,
+        "ci_high": 0.08749159115608374,
+        "p_value": 0.30033920648246826,
+        "relative_effect": -0.02158761813288576,
+        "n_control": 12933,
+        "n_treatment": 12845,
+        "cuped": false,
+        "variance_reduction": 0.0
+      },
+      "cuped": {
+        "metric": "dark_days_per_user",
+        "kind": "mean",
+        "control": 4.541560349493544,
+        "treatment": 4.443518878941222,
+        "effect": -0.15892731532459337,
+        "se": 0.052604276049982385,
+        "ci_low": -0.2620298018153618,
+        "ci_high": -0.05582482883382496,
+        "p_value": 0.0025178643371258774,
+        "relative_effect": -0.03499398953100255,
+        "n_control": 12933,
+        "n_treatment": 12845,
+        "cuped": true,
+        "variance_reduction": 0.6911869424125474
+      }
+    },
+    "revenue_per_user": {
+      "role": "secondary",
+      "label": "Revenue per user",
+      "raw": {
+        "metric": "revenue_per_user",
+        "kind": "mean",
+        "control": 2182.7441428902807,
+        "treatment": 2158.683534449202,
+        "effect": -24.060608441078784,
+        "se": 40.20585479415262,
+        "ci_low": -102.86263580526499,
+        "ci_high": 54.74141892310742,
+        "p_value": 0.5495494237969689,
+        "relative_effect": -0.011023100677855412,
+        "n_control": 12933,
+        "n_treatment": 12845,
+        "cuped": false,
+        "variance_reduction": 0.0
+      },
+      "cuped": {
+        "metric": "revenue_per_user",
+        "kind": "mean",
+        "control": 2182.7441428902807,
+        "treatment": 2158.683534449202,
+        "effect": -43.70993498121652,
+        "se": 24.082950734171614,
+        "ci_low": -90.91165106164533,
+        "ci_high": 3.4917810992122966,
+        "p_value": 0.0695278697247728,
+        "relative_effect": -0.020025221519246874,
+        "n_control": 12933,
+        "n_treatment": 12845,
+        "cuped": true,
+        "variance_reduction": 0.6412096160980989
+      },
+      "holm": {
+        "p_value": 0.0695278697247728,
+        "p_adjusted": 0.0695278697247728,
+        "significant": false
+      }
+    },
+    "topups_per_user": {
+      "role": "secondary",
+      "label": "Top-ups per user",
+      "raw": {
+        "metric": "topups_per_user",
+        "kind": "mean",
+        "control": 3.096188046083662,
+        "treatment": 3.6017127286882054,
+        "effect": 0.5055246826045434,
+        "se": 0.025335028865835482,
+        "ci_low": 0.45586893848022325,
+        "ci_high": 0.5551804267288636,
+        "p_value": 1.3951341296085892e-88,
+        "relative_effect": 0.16327324926015932,
+        "n_control": 12933,
+        "n_treatment": 12845,
+        "cuped": false,
+        "variance_reduction": 0.0
+      },
+      "cuped": {
+        "metric": "topups_per_user",
+        "kind": "mean",
+        "control": 3.096188046083662,
+        "treatment": 3.6017127286882054,
+        "effect": 0.5004905170029388,
+        "se": 0.022354246781106424,
+        "ci_low": 0.45667699841044973,
+        "ci_high": 0.5443040355954278,
+        "p_value": 5.031148217450041e-111,
+        "relative_effect": 0.16164732553502503,
+        "n_control": 12933,
+        "n_treatment": 12845,
+        "cuped": true,
+        "variance_reduction": 0.22146655313433328
+      },
+      "holm": {
+        "p_value": 5.031148217450041e-111,
+        "p_adjusted": 1.0062296434900082e-110,
+        "significant": true
+      }
+    },
+    "fees_per_revenue": {
+      "role": "guardrail",
+      "label": "Fees per revenue",
+      "raw": {
+        "metric": "fees_per_revenue",
+        "kind": "ratio",
+        "control": 0.03836968369534915,
+        "treatment": 0.043369529819545304,
+        "effect": 0.004999846124196156,
+        "se": 0.0004859609929021795,
+        "ci_low": 0.004047380080216559,
+        "ci_high": 0.005952312168175752,
+        "p_value": 7.934184449464413e-25,
+        "relative_effect": 0.1303072020059992,
+        "n_control": 12933,
+        "n_treatment": 12845,
+        "cuped": false,
+        "variance_reduction": 0.0
+      },
+      "cuped": {
+        "metric": "fees_per_revenue",
+        "kind": "ratio",
+        "control": 0.03836968369534915,
+        "treatment": 0.043369529819545304,
+        "effect": 0.0052198902889850855,
+        "se": 0.00025704091884977095,
+        "ci_low": 0.004716099345486452,
+        "ci_high": 0.005723681232483719,
+        "p_value": 1.1010371667859938e-91,
+        "relative_effect": 0.13604204638303538,
+        "n_control": 12933,
+        "n_treatment": 12845,
+        "cuped": true,
+        "variance_reduction": 0.7202296355459739
+      }
+    }
+  }
+}
