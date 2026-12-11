@@ -1,0 +1,78 @@
+name: CI
+
+on:
+  push:
+    branches: [main]
+  pull_request:
+  workflow_dispatch:
+  schedule:
+    - cron: "30 3 * * 1"   # weekly rebuild from scratch (Mondays 03:30 UTC) to catch dependency drift
+
+concurrency:
+  group: ci-${{ github.ref }}
+  cancel-in-progress: true
+
+jobs:
+  pipeline:
+    name: Lint, rebuild everything, test
+    runs-on: ubuntu-latest
+    timeout-minutes: 20
+
+    steps:
+      - uses: actions/checkout@v4
+
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+          cache: pip
+
+      - name: Install dependencies
+        run: pip install -r requirements.txt
+
+      - name: Lint
+        run: ruff check .
+
+      - name: Statistics unit tests (no data needed)
+        run: pytest tests/test_stats.py
+
+      - name: Full pipeline (simulate -> dbt build -> analyse -> grade -> trust checks -> readouts)
+        run: make pipeline
+
+      - name: All tests, including the dashboard (missing data fails instead of skipping)
+        env:
+          REQUIRE_DATA: "1"
+        run: pytest
+
+      - name: Publish results to the job summary
+        if: always()
+        run: |
+          python - <<'PY' >> "$GITHUB_STEP_SUMMARY"
+          import json, pathlib, re
+          r = pathlib.Path("reports")
+          readme = r / "readouts" / "README.md"
+          if readme.exists():
+              print(re.sub(r"\[([^]]+)\]\([^)]+\)", r"\1", readme.read_text().split("\n", 1)[1]))
+          g = r / "analysis" / "grading.json"
+          if g.exists():
+              rows = json.loads(g.read_text())
+              print("\n### Estimates vs true effects\n")
+              print("| experiment | metric | estimate | 95% CI | truth | covered | note |\n|---|---|---|---|---|---|---|")
+              for x in rows:
+                  print(f"| {x['experiment_id']} | {x['metric']} | {x['estimate']:.4f} | "
+                        f"[{x['ci_low']:.4f}, {x['ci_high']:.4f}] | {x['true_effect']:.4f} | {'yes' if x['covered'] else 'NO'} | {'SRM: not trustworthy' if x['srm'] else ''} |")
+          t = r / "trust" / "trust.json"
+          if t.exists():
+              t = json.loads(t.read_text())
+              p = t["peeking"]
+              print("\n### Trust checks\n")
+              print(f"- A/A false-positive rate (CUPED, 1,000 splits): {t['aa_cuped']['false_positive_rate']:.1%}")
+              print(f"- Peeking daily: {p['fpr_peeking_daily']:.1%} · O'Brien-Fleming weekly: "
+                    f"{p['fpr_obrien_fleming_weekly']:.1%} · mSPRT daily: {p['fpr_msprt_daily']:.1%}")
+          PY
+
+      - name: Upload reports
+        if: always()
+        uses: actions/upload-artifact@v4
+        with:
+          name: reports
+          path: reports/

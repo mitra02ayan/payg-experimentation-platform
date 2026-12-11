@@ -71,7 +71,7 @@ Each experiment is designed to teach a different lesson.
 simulator/  ->  data/raw (events, assignments, top-ups)
             ->  dbt (DuckDB): staging -> product marts -> experiment metric marts
             ->  experiments/ (Python stats engine) -> readouts (markdown) + metrics JSON
-            ->  dashboard/ (Streamlit): product health + experiment scorecards
+            ->  app/ (Streamlit): product health, experiment scorecards, trust checks, planner
 CI: GitHub Actions rebuilds everything and runs the tests on every push
 ```
 
