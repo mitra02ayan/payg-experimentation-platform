@@ -7,3 +7,5 @@ dbt/target/
 dbt/logs/
 dbt/dbt_packages/
 .DS_Store
+logs/
+dbt/logs/

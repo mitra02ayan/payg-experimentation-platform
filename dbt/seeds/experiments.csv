@@ -1,0 +1,4 @@
+experiment_id,experiment_name,start_date,end_date,primary_metric
+EXP-01,Reminder timing,2025-03-03,2025-03-30,on_time_topup_rate
+EXP-02,Micro top-ups,2025-04-07,2025-05-04,dark_days_per_user
+EXP-03,Upgrade banner,2025-05-12,2025-06-08,upgrade_rate

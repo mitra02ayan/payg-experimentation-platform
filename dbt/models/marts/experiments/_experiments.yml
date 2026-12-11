@@ -1,0 +1,18 @@
+version: 2
+
+models:
+  - name: exp_user_metrics
+    description: Experiment-window and pre-period metrics for every assigned customer.
+    columns:
+      - name: user_id
+        data_tests: [not_null]
+      - name: variant
+        data_tests:
+          - accepted_values:
+              arguments: {values: ["control", "treatment"]}
+      - name: dark_days
+        data_tests: [not_null]
+  - name: exp_user_day_metrics
+    description: Daily metrics per assigned customer during each experiment window.
+  - name: exp_assignment_audit
+    description: Assigned vs exposed customers by variant and app version, for SRM diagnosis.

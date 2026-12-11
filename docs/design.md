@@ -77,6 +77,18 @@ CI: GitHub Actions rebuilds everything and runs the tests on every push
 
 Tools: Python, DuckDB, dbt, SciPy/statsmodels, Streamlit, pytest, ruff, GitHub Actions.
 
+### dbt models
+
+| Layer | Models | Purpose |
+|---|---|---|
+| staging | `stg_users`, `stg_topups`, `stg_app_events`, `stg_notifications`, `stg_sms_opt_outs`, `stg_upgrades`, `stg_experiment_assignments`, `stg_credit_opening_balances` | Typed, cleaned raw logs; first assignment wins |
+| intermediate | `int_dark_spells`, `int_sessions` | Credit gaps turned into dark periods; events rolled up into sessions |
+| product marts | `mart_daily_kpis`, `mart_topup_funnel_weekly`, `mart_retention_cohorts` | Product health |
+| experiment marts | `exp_user_metrics`, `exp_user_day_metrics`, `exp_assignment_audit` | Per-customer window and pre-period metrics, daily replay, SRM diagnosis |
+
+Tests check that each top-up continues the previous credit balance, that dark periods never overlap, that the daily
+table adds up to the window table, and (in pytest) that every experiment metric matches the simulator exactly.
+
 ## 7. Simulated data
 
 `simulator/simulate.py` writes what a real company would log to `data/raw/` (users, app events, top-ups,

@@ -1,0 +1,14 @@
+version: 2
+
+models:
+  - name: int_dark_spells
+    description: Inclusive date ranges when a customer's light was off.
+    columns:
+      - name: user_id
+        data_tests: [not_null]
+      - name: dark_days
+        data_tests: [not_null]
+  - name: int_sessions
+    columns:
+      - name: session_id
+        data_tests: [unique, not_null]

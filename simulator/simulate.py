@@ -60,9 +60,11 @@ SMS_DAY_BEFORE = 1.3     # EXP-01 treatment: SMS the day before
 PUSH_DAY_BEFORE = 0.5    # EXP-01 treatment: in-app push the day before
 RESIDUAL_DUE_DAY = 0.3   # EXP-01 treatment: reminder still remembered on the expiry day
 OPT_OUT_PER_SMS = 0.0015
+APP_CHURN_MEAN_DAYS = 100.0  # average time before a customer stops using the app
+NEW_USER_CURIOSITY = 1.5     # extra app-open propensity (logit) in the first weeks, fading with tenure
 SMALL_TOPUP_HABIT = {"reliable": 0.04, "irregular": 0.15, "struggling": 0.25}  # EXP-02 behaviour change
-BANNER_LIFT_START, BANNER_DECAY_DAYS, BANNER_LIFT_FLOOR = 0.020, 4.0, 0.002  # EXP-03 novelty effect
-BASE_UPGRADE_PER_SESSION = 0.0008
+BANNER_LIFT_START, BANNER_DECAY_DAYS, BANNER_LIFT_FLOOR = 0.045, 4.0, 0.005  # EXP-03 novelty effect
+BASE_UPGRADE_PER_SESSION = 0.0020
 SRM_DROP_RATE = 0.35     # EXP-03 bug: share of treated old-app users whose assignment is never logged
 
 EXPERIMENTS = {e["id"]: e for e in CONFIG["experiments"]}
@@ -160,6 +162,9 @@ def run_world(users: pd.DataFrame, world: World, seed: int) -> World:
     # opening credit: existing customers hold 0-10 days, new customers get 7 days with their deposit
     rng0 = np.random.default_rng([seed, 999])
     credit_end = np.where(signup_day < 0, rng0.integers(-3, 11, n) - 1, -10_000)
+    # app engagement fades: new customers are curious for the first weeks, and each customer eventually
+    # drifts away from the app (to USSD) after an exponentially distributed time
+    app_churn_day = signup_day + rng0.exponential(APP_CHURN_MEAN_DAYS, n)
     world.opening_credit_end = credit_end.copy()
     world.dark = np.zeros((N_DAYS, n), bool)
     treated = {k: np.zeros(n, bool) for k in EXPERIMENTS}
@@ -221,7 +226,9 @@ def run_world(users: pd.DataFrame, world: World, seed: int) -> World:
 
         min_days = np.where(t2, 1, 3)
         success = attempt & (afford >= min_days)
-        via_app = attempt & (U[1] < p_app_channel)
+        tenure = d - signup_day
+        app_churned = d >= app_churn_day
+        via_app = attempt & (U[1] < np.where(app_churned, 0.10, p_app_channel))
 
         if success.any():
             i = np.flatnonzero(success)
@@ -251,8 +258,10 @@ def run_world(users: pd.DataFrame, world: World, seed: int) -> World:
                     world.notifications.append((j, np.full(len(j), d), chan, tpl, U[4][j]))
 
         # app sessions
-        open_today = active & (U[6] < sigmoid(open_lg + 1.0 * tomorrow + 1.0 * today + 1.3 * dark_now))
-        session = open_today | via_app
+        curiosity = NEW_USER_CURIOSITY * np.exp(-np.clip(tenure, 0, None) / 10.0)
+        open_lg_today = open_lg + curiosity - 2.5 * app_churned + 1.0 * tomorrow + 1.0 * today + 1.3 * dark_now
+        open_today = active & (U[6] < sigmoid(open_lg_today))
+        session = open_today | via_app | new  # every new customer opens the app on signup day
         banner = session & t3 & ~upgraded
         days_in = d - WINDOWS["EXP-03"][0]
         banner_p = BANNER_LIFT_START * np.exp(-max(days_in, 0) / BANNER_DECAY_DAYS) + BANNER_LIFT_FLOOR

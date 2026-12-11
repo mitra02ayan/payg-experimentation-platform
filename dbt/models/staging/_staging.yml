@@ -1,0 +1,44 @@
+version: 2
+
+models:
+  - name: stg_users
+    columns:
+      - name: user_id
+        data_tests: [unique, not_null]
+      - name: app_version
+        data_tests:
+          - accepted_values:
+              arguments: {values: ["v1", "v2"]}
+  - name: stg_topups
+    columns:
+      - name: topup_id
+        data_tests: [unique, not_null]
+      - name: user_id
+        data_tests:
+          - not_null
+          - relationships:
+              arguments: {to: ref('stg_users'), field: user_id}
+      - name: channel
+        data_tests:
+          - accepted_values:
+              arguments: {values: ["app", "ussd"]}
+  - name: stg_app_events
+    columns:
+      - name: event_id
+        data_tests: [unique, not_null]
+      - name: event_name
+        data_tests:
+          - accepted_values:
+              arguments:
+                values: ["app_open", "view_balance", "upgrade_banner_view", "start_topup",
+                         "topup_success", "topup_failed", "upgrade_started"]
+  - name: stg_experiment_assignments
+    columns:
+      - name: variant
+        data_tests:
+          - accepted_values:
+              arguments: {values: ["control", "treatment"]}
+      - name: experiment_id
+        data_tests:
+          - relationships:
+              arguments: {to: ref('experiments'), field: experiment_id}

@@ -1,0 +1,14 @@
+version: 2
+
+models:
+  - name: mart_daily_kpis
+    description: One row per day with customers, app usage, payments and the share of customers in the dark.
+    columns:
+      - name: day
+        data_tests: [unique, not_null]
+  - name: mart_topup_funnel_weekly
+    columns:
+      - name: week_start
+        data_tests: [unique, not_null]
+  - name: mart_retention_cohorts
+    description: Weekly app-retention curves for signup cohorts.

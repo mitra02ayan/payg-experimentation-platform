@@ -1,0 +1,35 @@
+name: payg_experiments
+version: "1.0.0"
+profile: payg_experiments
+
+model-paths: ["models"]
+seed-paths: ["seeds"]
+test-paths: ["tests"]
+target-path: "target"
+clean-targets: ["target", "dbt_packages"]
+
+vars:
+  # last simulated day; a customer whose credit ran out is dark until this date unless they top up
+  data_start_date: "2025-01-01"
+  data_end_date: "2025-06-29"
+  # pre-experiment window used for CUPED covariates
+  pre_period_days: 28
+
+models:
+  payg_experiments:
+    staging:
+      +schema: staging
+      +materialized: view
+    intermediate:
+      +schema: intermediate
+      +materialized: table
+    marts:
+      +schema: marts
+      +materialized: table
+
+seeds:
+  payg_experiments:
+    +schema: config
+
+flags:
+  send_anonymous_usage_stats: false

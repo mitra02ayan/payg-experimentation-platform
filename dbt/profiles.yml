@@ -1,0 +1,7 @@
+payg_experiments:
+  target: dev
+  outputs:
+    dev:
+      type: duckdb
+      path: "{{ env_var('EXP_WAREHOUSE', 'data/warehouse.duckdb') }}"
+      threads: 4
