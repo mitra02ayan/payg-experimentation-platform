@@ -1,4 +1,4 @@
-.PHONY: install simulate seed dbt analyze grade trust pipeline lint test
+.PHONY: install simulate seed dbt analyze grade trust readout pipeline lint test
 
 DBT = dbt --no-use-colors
 DBT_ARGS = --project-dir dbt --profiles-dir dbt
@@ -24,7 +24,10 @@ grade:        ## Compare the estimates with the simulator's true effects
 trust:        ## A/A tests, peeking, sequential testing, power (writes reports/trust/)
 	python experiments/trust.py
 
-pipeline: simulate dbt analyze grade trust   ## Everything, from raw data to graded, trust-checked results
+readout:      ## Decision-ready readout per experiment (writes reports/readouts/)
+	python experiments/readout.py
+
+pipeline: simulate dbt analyze grade trust readout   ## Everything, from raw data to ship/no-ship decisions
 
 lint:         ## Static checks
 	ruff check .
