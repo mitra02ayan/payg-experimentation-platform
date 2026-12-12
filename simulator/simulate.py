@@ -63,6 +63,11 @@ OPT_OUT_PER_SMS = 0.0015
 APP_CHURN_MEAN_DAYS = 100.0  # average time before a customer stops using the app
 NEW_USER_CURIOSITY = 1.5     # extra app-open propensity (logit) in the first weeks, fading with tenure
 SMALL_TOPUP_HABIT = {"reliable": 0.04, "irregular": 0.15, "struggling": 0.25}  # EXP-02 behaviour change
+# EXP-02 treatment rule. Defaults are the tested version (1-day minimum for everyone). Downstream projects can
+# replay other rules: min_lit / min_dark = smallest top-up while the light is on / off; habit_scale scales the
+# small-top-up habit; wait_for_dark = share of habit-prone customers who skip a lit top-up to wait for a cheaper
+# dark one (only matters when min_dark < min_lit).
+DEFAULT_TOPUP_POLICY = {"min_lit": 1, "min_dark": 1, "habit_scale": 1.0, "wait_for_dark": 0.0}
 BANNER_LIFT_START, BANNER_DECAY_DAYS, BANNER_LIFT_FLOOR = 0.045, 4.0, 0.005  # EXP-03 novelty effect
 BASE_UPGRADE_PER_SESSION = 0.0020
 SRM_DROP_RATE = 0.35     # EXP-03 bug: share of treated old-app users whose assignment is never logged
@@ -134,6 +139,7 @@ class World:
     opt_outs: list = field(default_factory=list)
     upgrades: list = field(default_factory=list)
     assignments: dict = field(default_factory=dict)   # exp_id -> (population idx, treated bool array)
+    topup_policy: dict | None = None                  # EXP-02 treatment rule, see DEFAULT_TOPUP_POLICY
     dark: np.ndarray | None = None                    # day x user, light off at end of day
 
 
@@ -146,7 +152,8 @@ def run_world(users: pd.DataFrame, world: World, seed: int) -> World:
     lg_due = logit(p["p_due"]) + skill
     lg_dark = logit(p["p_dark"]) + skill
     afford_lam = p["afford"] * np.exp(0.25 * skill)
-    p_small = np.array([SMALL_TOPUP_HABIT[x] for x in prof])
+    pol = {**DEFAULT_TOPUP_POLICY, **(world.topup_policy or {})}
+    p_small = np.array([SMALL_TOPUP_HABIT[x] for x in prof]) * pol["habit_scale"]
     v1 = users["app_version"].to_numpy() == "v1"
     open_lg = logit(0.06) + 0.8 * users["engagement"].to_numpy() - 0.5 * v1
     p_app_channel = np.where(v1, 0.45, 0.75)
@@ -224,7 +231,11 @@ def run_world(users: pd.DataFrame, world: World, seed: int) -> World:
         lg[dark_now] = lg_dark[dark_now]
         attempt = active & (U[0] < sigmoid(lg))
 
-        min_days = np.where(t2, 1, 3)
+        min_days = np.where(t2, np.where(dark_now, pol["min_dark"], pol["min_lit"]), 3)
+        if pol["wait_for_dark"] > 0 and pol["min_dark"] < pol["min_lit"]:
+            # some habit-prone customers skip a lit top-up and let the light go off to buy a smaller one
+            u_wait = np.random.default_rng([seed, d, 101]).random(n)
+            attempt &= ~(t2 & lit & (u_wait < p_small * pol["wait_for_dark"]))
         success = attempt & (afford >= min_days)
         tenure = d - signup_day
         app_churned = d >= app_churn_day
@@ -234,8 +245,8 @@ def run_world(users: pd.DataFrame, world: World, seed: int) -> World:
             i = np.flatnonzero(success)
             days = np.minimum(afford[i], 30)
             # EXP-02 treatment: once 1-day top-ups exist, some customers switch to paying in small amounts
-            habit = t2[i] & (U[12][i] < p_small[i])
-            days = np.where(habit, np.minimum(days, 1 + (U[13][i] < 0.4)), days)
+            habit = t2[i] & (U[12][i] < p_small[i]) & (min_days[i] < 3)
+            days = np.where(habit, np.minimum(days, np.maximum(min_days[i], 1 + (U[13][i] < 0.4))), days)
             before = credit_end[i].copy()
             after = np.maximum(before, d - 1) + days
             amount = days * daily_rate[i]

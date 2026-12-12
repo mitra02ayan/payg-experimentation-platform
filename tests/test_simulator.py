@@ -58,3 +58,24 @@ def test_upgrade_banner_effect_fades_after_week_one(con):
         group by 1
     """).fetchall())
     assert rows["week1"] / 7 > 2 * rows["later"] / 21  # daily upgrade rate in week 1 is well above later weeks
+
+
+def test_topup_policy_hook():
+    """Downstream projects replay other EXP-02 rules. A 'rescue' rule (1 day only when the light is off)
+    must never produce a small top-up while the light is on, and a 2-day minimum never a 1-day top-up."""
+    import sys
+    sys.path.insert(0, str(ROOT / "simulator"))
+    import simulate as sim
+
+    users = sim.build_users(int(sim.SIM["seed"]))
+    base = {k: "control" for k in sim.EXPERIMENTS} | {"EXP-02": "treatment"}
+    s, e = sim.WINDOWS["EXP-02"]
+    for policy, check in [({"min_lit": 3, "min_dark": 1}, "rescue"), ({"min_lit": 2, "min_dark": 2}, "two_day")]:
+        w = sim.run_world(users, sim.World(modes=dict(base), topup_policy=policy), int(sim.SIM["seed"]))
+        tp = sim.topups_frame(w)
+        tp = tp[(tp.day >= s) & (tp.day <= e)]
+        lit = tp.before >= tp.day
+        if check == "rescue":
+            assert (tp[lit].days >= 3).all() and (tp[~lit].days < 3).any()
+        else:
+            assert (tp.days >= 2).all() and (tp.days == 2).any()
